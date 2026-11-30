@@ -1,0 +1,137 @@
+{
+  "archive": "品牌.zip",
+  "archive_sha256": "a0da29e52c5992dee369b828b6dc9c3e3d9ca0e6b58013bfdaa0c7e7a16a6207",
+  "images": [
+    {
+      "file": "logo-inspiration.jpg",
+      "original_name": "LOGO的来源是产品上的小熊形状.jpg",
+      "bytes": 1024591,
+      "width": 1600,
+      "height": 1600,
+      "mode": "RGB",
+      "sha256": "ce35f0adf758960877fa12fc2345e5e4b575d38ad6e1c24150727f4fe3782ed6"
+    },
+    {
+      "file": "logo-before.jpg",
+      "original_name": "原LOGO.jpg",
+      "bytes": 22919,
+      "width": 680,
+      "height": 244,
+      "mode": "RGB",
+      "sha256": "989829fab942a8cafa1d7c5f8d30cb5ee3cb3f37726f6c19725e8be3cc428a47"
+    },
+    {
+      "file": "product.png",
+      "original_name": "可爱小熊奶瓶水槽延伸器.png",
+      "bytes": 944145,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "ecab7078dbc28b77f95919d90b876661d39dd464c17da0184671e85e45989e67",
+      "alpha_bounds": [
+        0,
+        3,
+        1203,
+        1254
+      ]
+    },
+    {
+      "file": "pack-before.png",
+      "original_name": "小熊水龙头旧包装.png",
+      "bytes": 1610353,
+      "width": 4420,
+      "height": 3496,
+      "mode": "RGBA",
+      "sha256": "f8fe42e92f1603da9f6820fe29160215564bb0b214fdfc2aa4e8f1bed92b961e",
+      "alpha_bounds": [
+        533,
+        224,
+        3900,
+        3301
+      ]
+    },
+    {
+      "file": "logo-outline.jpg",
+      "original_name": "新LOGO线框形状.jpg",
+      "bytes": 40956,
+      "width": 1007,
+      "height": 504,
+      "mode": "RGB",
+      "sha256": "70d81fd1d28020661a096d739feb31363e40f7ab1336fa31e1e0953418391fb6"
+    },
+    {
+      "file": "slogan-horizontal.jpg",
+      "original_name": "新品牌slogan延伸图形  一行，背景是品牌色.jpg",
+      "bytes": 42898,
+      "width": 1388,
+      "height": 478,
+      "mode": "RGB",
+      "sha256": "93cc69f667ba7c4e1013de405d2ae8cbf2bb6f6074d13057c8833eb239fcac6b"
+    },
+    {
+      "file": "slogan-stacked.jpg",
+      "original_name": "新品牌slogan延伸图形  两行.jpg",
+      "bytes": 60287,
+      "width": 1060,
+      "height": 522,
+      "mode": "RGB",
+      "sha256": "cb173b675e628591c1f2d68f872a2404334c30978b6b213cd10afb6cfc86826d"
+    },
+    {
+      "file": "pack-cup.png",
+      "original_name": "新品牌保冷杯包装.png",
+      "bytes": 2515975,
+      "width": 6891,
+      "height": 6864,
+      "mode": "RGBA",
+      "sha256": "f3376cd9435fecff82b2109e12ba1fc455297a6fb5aa53ff2d69a40c4d9b1c3d",
+      "alpha_bounds": [
+        177,
+        0,
+        6891,
+        6735
+      ]
+    },
+    {
+      "file": "pack-after.png",
+      "original_name": "新品牌小熊水龙头新包装.png",
+      "bytes": 1192397,
+      "width": 3875,
+      "height": 3235,
+      "mode": "RGBA",
+      "sha256": "b5aaaf1f2e7f02e2130af9344b16397c152433240c21f720d4f4c3db740838a0",
+      "alpha_bounds": [
+        0,
+        0,
+        3875,
+        3235
+      ]
+    },
+    {
+      "file": "pack-rattle.png",
+      "original_name": "新品牌摇铃包装.png",
+      "bytes": 802757,
+      "width": 3123,
+      "height": 3222,
+      "mode": "RGBA",
+      "sha256": "776ede96917098c1b9c3e92b6596de0de70156c1ccf5c28d574c40993cbad47b",
+      "alpha_bounds": [
+        82,
+        0,
+        3123,
+        3221
+      ]
+    },
+    {
+      "file": "logo-after.jpg",
+      "original_name": "新图形LOGO.jpg",
+      "bytes": 38374,
+      "width": 843,
+      "height": 724,
+      "mode": "RGB",
+      "sha256": "71dd6552b83c4c20cf92d290770b931c65e73c1c21bb00d27ebe50c51cf285e6"
+    }
+  ],
+  "brand_green": "#54BFA1",
+  "packaging_green": "#A3D0C8"
+}
