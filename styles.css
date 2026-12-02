@@ -174,13 +174,36 @@ figcaption strong { font-size: 16px; color: var(--ink); }
 
 .applications { background: #fbfcfa; }
 .collection img { width: 100%; }
-.collection figcaption { padding: 14px var(--gutter); background: #e4efe5; }
+.collection figcaption { padding: 14px var(--gutter); background: #edf1e9; }
 .collection figcaption span { color: #3d544c; }
-.package-compare { padding-top: 42px; }
+.opening-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.8fr);
+  gap: 36px;
+  align-items: center;
+  background: var(--cream);
+  padding-block: 50px;
+}
+.opening-copy h3 {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.opening-copy h3 + p { margin-top: 20px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.opening-label {
+  margin-top: 27px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--muted);
+}
+.opening-image img { width: 100%; }
+.package-compare { padding-top: 49px; }
 .inline-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 17px; }
 .inline-head h3 { font-size: 27px; letter-spacing: -.03em; }
 .inline-head p { font-size: 14px; color: var(--muted); }
-.box-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.box-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .box-pair figcaption {
   align-items: baseline;
   align-content: start;
@@ -188,14 +211,6 @@ figcaption strong { font-size: 16px; color: var(--ink); }
   padding: 12px 1px;
   border-bottom: 1px solid var(--rule);
 }
-.closeup {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 22px;
-  align-items: end;
-  margin-top: 23px;
-}
-.closeup p { padding: 14px 0 3px 15px; border-left: 2px solid var(--brand); font-size: 14px; line-height: 1.8; color: var(--muted); }
 .outcome {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -231,6 +246,8 @@ figcaption strong { font-size: 16px; color: var(--ink); }
   .cover h1 { font-size: clamp(54px, 8vw, 87px); }
   .cover-layout { min-height: 365px; }
   .brief, .outcome { gap: 26px; }
+  .opening-feature { column-gap: 24px; }
+  .opening-copy h3 { font-size: clamp(36px, 4.6vw, 52px); }
   .brief h2, .outcome h2 { font-size: clamp(32px, 4.6vw, 48px); }
   h2 { font-size: clamp(32px, 4.25vw, 45px); }
 }
@@ -239,7 +256,7 @@ figcaption strong { font-size: 16px; color: var(--ink); }
   .toolbar { padding-inline: 19px; }
   .section { padding-block: 38px; }
   .cover { padding-top: 22px; }
-  .cover-layout, .brief, .outcome, .graphics-detail, .closeup {
+  .cover-layout, .brief, .outcome, .graphics-detail, .opening-feature {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
@@ -254,6 +271,9 @@ figcaption strong { font-size: 16px; color: var(--ink); }
   .origin { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 10px; }
   .origin > figure:first-child img, .outline-display { height: 146px; }
   .palette { min-height: 126px; }
+  .opening-copy h3 br { display: none; }
+  .opening-copy h3 + p { margin-top: 10px; }
+  .opening-label { margin-top: 15px; }
   .box-pair { gap: 8px; }
   .box-pair figcaption { gap: 3px 8px; }
   .outcome dl > div { grid-template-columns: 72px minmax(0, 1fr); gap: 9px; }
