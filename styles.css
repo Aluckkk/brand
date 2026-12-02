@@ -174,18 +174,18 @@ figcaption strong { font-size: 16px; color: var(--ink); }
 
 .applications { background: #fbfcfa; }
 .collection img { width: 100%; }
-.collection figcaption { padding: 14px var(--gutter); background: #edf1e9; }
+.collection figcaption { padding: 13px var(--gutter); background: #e9efe7; }
 .collection figcaption span { color: #3d544c; }
 .opening-feature {
   display: grid;
-  grid-template-columns: minmax(0, .72fr) minmax(0, 1.8fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.75fr);
+  gap: 42px;
   align-items: center;
   background: var(--cream);
   padding-block: 50px;
 }
 .opening-copy h3 {
-  font-size: 52px;
+  font-size: 42px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -.045em;
@@ -199,11 +199,11 @@ figcaption strong { font-size: 16px; color: var(--ink); }
   color: var(--muted);
 }
 .opening-image img { width: 100%; }
-.package-compare { padding-top: 49px; }
+.package-compare { padding-top: 51px; }
 .inline-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 17px; }
 .inline-head h3 { font-size: 27px; letter-spacing: -.03em; }
 .inline-head p { font-size: 14px; color: var(--muted); }
-.box-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.box-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .box-pair figcaption {
   align-items: baseline;
   align-content: start;
@@ -247,7 +247,7 @@ figcaption strong { font-size: 16px; color: var(--ink); }
   .cover-layout { min-height: 365px; }
   .brief, .outcome { gap: 26px; }
   .opening-feature { column-gap: 24px; }
-  .opening-copy h3 { font-size: clamp(36px, 4.6vw, 52px); }
+  .opening-copy h3 { font-size: clamp(30px, 4.2vw, 42px); }
   .brief h2, .outcome h2 { font-size: clamp(32px, 4.6vw, 48px); }
   h2 { font-size: clamp(32px, 4.25vw, 45px); }
 }
@@ -271,7 +271,6 @@ figcaption strong { font-size: 16px; color: var(--ink); }
   .origin { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 10px; }
   .origin > figure:first-child img, .outline-display { height: 146px; }
   .palette { min-height: 126px; }
-  .opening-copy h3 br { display: none; }
   .opening-copy h3 + p { margin-top: 10px; }
   .opening-label { margin-top: 15px; }
   .box-pair { gap: 8px; }
