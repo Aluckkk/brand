@@ -172,16 +172,16 @@ figcaption strong { font-size: 16px; color: var(--ink); }
 .swatch.brand { background: var(--brand); }
 .swatch.pack { background: var(--pack); }
 
-.applications { background: #fbfcfa; }
+.applications { background: #fdfcfa; }
 .collection img { width: 100%; }
-.collection figcaption { padding: 13px var(--gutter); background: #e9efe7; }
+.collection figcaption { padding: 13px var(--gutter); background: #f4f1ed; }
 .collection figcaption span { color: #3d544c; }
 .opening-feature {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.75fr);
   gap: 42px;
   align-items: center;
-  background: var(--cream);
+  background: #faf7f4;
   padding-block: 50px;
 }
 .opening-copy h3 {

@@ -20,10 +20,11 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_studio_packaging import ASSETS, BOXES, camera, frame_info, light, studio
+from packshot_paper import paper_stage, paperboard
 from soft_fold_carton import soft_fold_carton
 
 SIZE = (1440, 1080)
-STAGE = "#e9e4d8"
+STAGE = "#f8f4ef"
 
 
 def set_lighting(scene) -> None:
@@ -32,37 +33,37 @@ def set_lighting(scene) -> None:
             bpy.data.objects.remove(fixture, do_unlink=True)
 
     ambient = scene.world.node_tree.nodes.get("Background")
-    ambient.inputs["Color"].default_value = (0.95, 0.97, 1.0, 1.0)
-    ambient.inputs["Strength"].default_value = 0.35
-    floor = bpy.data.materials["Matte sweep"].node_tree.nodes.get("Principled BSDF")
-    floor.inputs["Emission Strength"].default_value = 0.07
-    floor.inputs["Specular IOR Level"].default_value = 0.17
+    ambient.inputs["Strength"].default_value = 0.48
 
-    sun = bpy.data.lights.new("Directional studio key", "SUN")
-    sun.energy = 2.42
-    sun.angle = math.radians(5.5)
-    sun.color = (1.0, 0.978, 0.936)
-    lamp = bpy.data.objects.new("Directional studio key", sun)
+    sun = bpy.data.lights.new("Diffused daylight key", "SUN")
+    sun.energy = 2.05
+    sun.angle = math.radians(19)
+    sun.color = (1.0, 0.992, 0.982)
+    lamp = bpy.data.objects.new("Diffused daylight key", sun)
     bpy.context.collection.objects.link(lamp)
-    lamp.rotation_euler = Vector((3.4, -4.2, -4.9)).to_track_quat("-Z", "Y").to_euler()
-    light("Print fill", (-1.1, -4.3, 3.8), (0, 0, 1.12), 118, 4.3, 3.4, (1.0, 0.988, 0.965))
+    lamp.rotation_euler = Vector((3.7, 4.5, -7.9)).to_track_quat("-Z", "Y").to_euler()
+    light("White bounce", (2.0, -4.4, 3.4), (0, 0, 1.12), 75, 4.0, 4.5)
 
 
 def render_packshot(which: str, scratch: Path, output: Path, draft: bool, threads: int) -> None:
     scene = studio(draft, SIZE, threads, STAGE)
     set_lighting(scene)
+    paper_stage(scene, STAGE)
+    stage = bpy.data.materials["Matte sweep"].node_tree.nodes.get("Principled BSDF")
+    stage.inputs["Emission Strength"].default_value = 0.19
     scene.view_settings.view_transform = "Khronos PBR Neutral"
-    scene.view_settings.exposure = -0.23
+    scene.view_settings.exposure = -0.03
     scene.render.resolution_percentage = 42 if draft else 100
-    scene.cycles.samples = 19 if draft else 65
-    scene.cycles.adaptive_threshold = 0.075 if draft else 0.032
+    scene.cycles.samples = 19 if draft else 75
+    scene.cycles.adaptive_threshold = 0.075 if draft else 0.025
     scene.cycles.max_bounces = 4
     scene.cycles.diffuse_bounces = 2
 
     box = BOXES[0 if which == "old" else 1]
     width = (box.front[2] - box.front[0]) / 827
     carton = soft_fold_carton(box, scratch, width)
-    camera(scene, (-3.1, -9.0, 4.95), (0.36, 0, 0.99), 80)
+    paperboard(carton)
+    camera(scene, (-2.47, -8.5, 3.95), (0.15, 0, 1.01), 80)
     scene.camera.data.type = "ORTHO"
     scene.camera.data.ortho_scale = 3.57
     frame_info(scene, carton)

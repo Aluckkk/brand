@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render SKYROKU's retail cartons on a single-light sweep with Cycles."""
+"""Render a near-overhead tabletop photograph study of SKYROKU's retail cartons."""
 
 from __future__ import annotations
 
@@ -10,49 +10,60 @@ import sys
 from tempfile import TemporaryDirectory
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from build_studio_packaging import camera, frame_info, linear_rgb, studio
+from build_studio_packaging import camera, frame_info, studio
+from packshot_paper import paperboard, paper_stage
 from soft_fold_carton import ASSETS, BOXES, soft_fold_carton
 
 
+def lay_flat(box, scratch, width, center, angle):
+    """Rest the assembled carton on its back to show the main printed face."""
+    parts = soft_fold_carton(box, scratch, width)
+    _, height_ratio, depth_ratio = box.proportions
+    rotation = Matrix.Rotation(math.radians(angle), 3, "Z") @ Matrix.Rotation(-math.pi / 2, 3, "X")
+    pivot = Vector((center[0], center[1], width * depth_ratio / 2))
+    pivot -= rotation @ Vector((0.0, 0.0, width * height_ratio / 2))
+    for piece, _ in parts:
+        piece.rotation_euler = rotation.to_euler()
+        piece.location = pivot
+    bpy.context.view_layer.update()
+    return parts
+
+
 def packshot(scratch: Path, output: Path, draft: bool, threads: int) -> None:
-    backdrop = "#e7eae1"
+    backdrop = "#f8f4ef"
     scene = studio(draft, (2400, 1350), threads, backdrop)
-    scene.render.resolution_percentage = 29 if draft else 100
-    scene.cycles.samples = 13 if draft else 56
-    scene.cycles.adaptive_threshold = 0.075 if draft else 0.037
+    scene.render.resolution_percentage = 31 if draft else 100
+    scene.cycles.samples = 10 if draft else 48
+    scene.cycles.adaptive_threshold = 0.09 if draft else 0.045
     scene.cycles.diffuse_bounces = 1
     scene.view_settings.view_transform = "Khronos PBR Neutral"
-    scene.view_settings.exposure = -0.14
+    scene.view_settings.exposure = -0.06
+    paper_stage(scene, backdrop)
 
     # One compact, distant key produces the long shadow. The world only
     # lifts the shaded board and keeps the printed side panels legible.
     for fixture in tuple(bpy.data.lights):
         bpy.data.lights.remove(fixture, do_unlink=True)
     key = bpy.data.lights.new("High-left daylight", "SUN")
-    key.energy = 2.45
-    key.angle = math.radians(2.7)
-    key.color = (1.0, 0.98, 0.94)
+    key.energy = 1.55
+    key.angle = math.radians(2.25)
+    key.color = (1.0, 0.988, 0.973)
     lamp = bpy.data.objects.new(key.name, key)
     bpy.context.collection.objects.link(lamp)
-    lamp.rotation_euler = Vector((0.82, 0.85, -0.83)).to_track_quat("-Z", "Y").to_euler()
+    lamp.rotation_euler = Vector((0.55, -0.28, -1.08)).to_track_quat("-Z", "Y").to_euler()
     ambient = scene.world.node_tree.nodes["Background"]
-    ambient.inputs["Color"].default_value = (0.94, 0.95, 0.93, 1)
-    ambient.inputs["Strength"].default_value = 0.53
+    ambient.inputs["Strength"].default_value = 0.8
 
-    sweep = bpy.data.materials["Matte sweep"].node_tree.nodes.get("Principled BSDF")
-    sweep.inputs["Base Color"].default_value = linear_rgb(backdrop)
-    sweep.inputs["Emission Strength"].default_value = 0.02
-    sweep.inputs["Specular IOR Level"].default_value = 0.16
-
-    models = soft_fold_carton(BOXES[2], scratch, 1.06, (-1.35, 0.22, 0.0), 12)
-    models += soft_fold_carton(BOXES[1], scratch, 1.12, (-0.08, -0.43, 0.0), -5)
-    models += soft_fold_carton(BOXES[3], scratch, 0.72, (1.15, -0.74, 0.0), 11)
-    camera(scene, (-0.95, -11.0, 5.35), (0.50, 0.0, 1.34), 58)
+    models = lay_flat(BOXES[2], scratch, 0.88, (-1.67, 0.25), 6)
+    models += lay_flat(BOXES[1], scratch, 1.27, (-0.12, 0.08), -2)
+    models += lay_flat(BOXES[3], scratch, 0.7, (1.47, 0.27), -8)
+    paperboard(models)
+    camera(scene, (0.18, -2.61, 11.65), (0.19, -0.03, 0.30), 64)
     frame_info(scene, models)
     scene.render.filepath = str(output)
     bpy.ops.render.render(write_still=True)
