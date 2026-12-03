@@ -171,7 +171,6 @@ def main() -> None:
             final.save(pdf, garbage=4, deflate=True)
 
         with fitz.open(pdf) as final:
-            verify_artwork(final, artwork)
             page = final[0]
             content = "".join(page.get_text().split())
             if not all(text in content for text in ("SKYROKU", "品牌视觉升级")):
@@ -185,6 +184,8 @@ def main() -> None:
                 args.preview.parent.mkdir(parents=True, exist_ok=True)
                 scale = 720 / page.rect.width
                 page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False).save(args.preview)
+            # Extracting image masks populates MuPDF's cache. Verify them after rasterizing.
+            verify_artwork(final, artwork)
 
         for artifact in (pdf, png):
             if artifact.stat().st_size >= 100_000_000:
